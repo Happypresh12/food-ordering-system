@@ -21,5 +21,16 @@ import java.util.List;
      *
      * @return a list of CategoryDto objects
      */
+package com.jumpstart.food_ordering_system.service;
 
+import com.jumpstart.food_ordering_system.dto.CategoryDto;
+import java.util.List;
+
+public interface CategoryService {
+
+    List<CategoryDto> getAllCategories();
+
+    // Add this new method
+    CategoryDto getCategoryById(Long id);
+}
 

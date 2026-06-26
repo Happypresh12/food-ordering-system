@@ -28,3 +28,16 @@ public class CategoryServiceImpl {
         this.name = name;
     }
 }
+@Override
+public CategoryDto getCategoryById(Long id) {
+    // Find category or throw exception if not found
+    Category category = categoryRepository.findById(id)
+            .orElseThrow(() -> new CategoryNotFoundException(
+                    "Category not found with id: " + id));
+
+    // Convert entity to DTO and return
+    CategoryDto dto = new CategoryDto();
+    dto.setId(category.getId());
+    dto.setName(category.getName());
+    return dto;
+}
