@@ -85,3 +85,32 @@ public CategoryDto addCategory(CategoryDto dto) {
     responseDto.setName(savedCategory.getName());
     return responseDto;
 }
+@Override
+public CategoryDto updateCategory(Long id, CategoryDto dto) {
+    // Step 1: Find existing category or throw exception
+    Category category = categoryRepository.findById(id)
+            .orElseThrow(() -> new CategoryNotFoundException(
+                    "Category not found with id: " + id));
+
+    // Step 2: Update the name
+    category.setName(dto.getName());
+
+    // Step 3: Save updated entity
+    Category updatedCategory = categoryRepository.save(category);
+
+    // Step 4: Map to DTO and return
+    CategoryDto responseDto = new CategoryDto();
+    responseDto.setId(updatedCategory.getId());
+    responseDto.setName(updatedCategory.getName());
+    return responseDto;
+}
+@Override
+public void deleteCategory(Long id) {
+    // Step 1: Find category or throw exception if not found
+    Category category = categoryRepository.findById(id)
+            .orElseThrow(() -> new CategoryNotFoundException(
+                    "Category not found with id: " + id));
+
+    // Step 2: Delete the category
+    categoryRepository.delete(category);
+}

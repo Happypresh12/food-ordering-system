@@ -25,3 +25,23 @@ public class CategoryDto {
      */
     private String name;
 }
+package com.jumpstart.food_ordering_system.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.Data;
+
+/**
+ * CategoryDto (Data Transfer Object) class.
+ * Contains validation annotations to ensure
+ * only valid data is accepted by the API.
+ */
+@Data
+public class CategoryDto {
+
+    private Long id;
+
+    @NotBlank(message = "Category name is required")
+    @Size(min = 2, max = 50, message = "Name must be 2-50 characters")
+    private String name;
+}

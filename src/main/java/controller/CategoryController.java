@@ -69,3 +69,20 @@ public ResponseEntity<CategoryDto> addCategory(@RequestBody CategoryDto dto) {
     CategoryDto savedCategory = categoryService.addCategory(dto);
     return ResponseEntity.status(HttpStatus.CREATED).body(savedCategory);
 }
+@PostMapping
+public ResponseEntity<CategoryDto> addCategory(@RequestBody @Valid CategoryDto dto) {
+    CategoryDto savedCategory = categoryService.addCategory(dto);
+    return ResponseEntity.status(HttpStatus.CREATED).body(savedCategory);
+}
+@PutMapping("/{id}")
+public ResponseEntity<CategoryDto> updateCategory(
+        @PathVariable Long id,
+        @RequestBody @Valid CategoryDto dto) {
+    CategoryDto updatedCategory = categoryService.updateCategory(id, dto);
+    return ResponseEntity.ok(updatedCategory);
+}
+@DeleteMapping("/{id}")
+public ResponseEntity<Void> deleteCategory(@PathVariable Long id) {
+    categoryService.deleteCategory(id);
+    return ResponseEntity.noContent().build();
+}
